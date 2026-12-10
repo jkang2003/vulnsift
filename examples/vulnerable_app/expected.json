@@ -1,0 +1,23 @@
+{
+  "_about": "Answer key for app.py: the correct verdict for each function Semgrep flags.",
+  "find_user": {
+    "verdict": "real",
+    "why": "The name comes straight from the URL query string into the SQL string, so an attacker can rewrite the query."
+  },
+  "count_admins": {
+    "verdict": "false_alarm",
+    "why": "Same string-building pattern, but the value is a fixed string set by the program; no user input reaches it."
+  },
+  "ping": {
+    "verdict": "real",
+    "why": "The host comes from the URL and goes into a shell command, so an attacker can run their own commands."
+  },
+  "import_settings": {
+    "verdict": "real",
+    "why": "Unpickling data uploaded by a user lets them run arbitrary code on the server."
+  },
+  "cache_key": {
+    "verdict": "false_alarm",
+    "why": "MD5 is weak for passwords or signatures, but here it only builds a cache filename, which has no security role."
+  }
+}

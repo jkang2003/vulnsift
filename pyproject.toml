@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vulnsift"
+version = "0.1.0"
+description = "AI-powered triage for security scanner alerts."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=2.14,<3",
+    "semgrep>=1.187",
+    "python-dotenv>=1.2",
+    "pydantic>=2.14,<3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9"]
+
+[project.scripts]
+vulnsift = "vulnsift.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
